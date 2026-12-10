@@ -13,8 +13,10 @@
 //     fixed tx fee stays a small share of the trade;
 //   - the creator's own buy in the create slot is at most 1.5 SOL: a launch
 //     the creator loaded up on is a dump waiting to happen;
-//   - at least 2 trades seen and at most 2 distinct non-creator buyers so
-//     far: a launch bundled by a crowd of wallets is the creator's cluster;
+//   - at least 2 trades seen, at least 1 distinct non-creator buyer, and
+//     at most 2 distinct non-creator buyers so far: a launch with no
+//     independent buyer at all is the creator trading with themself, and
+//     one bundled by a crowd of wallets is the creator's cluster;
 //   - the creator has not sold before entry.
 //
 // Size: 0.2 SOL per coin at most (and never more than the 1% reserve cap),
@@ -88,7 +90,7 @@ export const DEFAULT_PARAMS: Params = {
   minDevBuy: 0n,
   maxDevBuy: 1_500_000_000n,
   minTrades: 2,
-  minBuyers: 0,
+  minBuyers: 1,
   maxBuyers: 2,
   skipDevSold: true,
   buySlippageBps: 10_000,
